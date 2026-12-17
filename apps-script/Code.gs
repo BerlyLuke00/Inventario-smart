@@ -1,27 +1,25 @@
-/**
- * API Inventario per l'app Android.
- *
- * INSTALLAZIONE
- * 1) Apri il Foglio Google dell'inventario > Estensioni > Apps Script.
- * 2) Cancella il contenuto di Code.gs e incolla questo file.
- * 3) Cambia TOKEN qui sotto con una password a tua scelta (la stessa va messa nell'app).
- * 4) Salva, poi Esegui il deployment > Nuovo deployment > tipo "Applicazione web":
- *      - Esegui come: Me
- *      - Chi ha accesso: Chiunque
- *    Autorizza quando richiesto e copia l'URL che finisce con /exec: va incollato nell'app.
- *
- * Lo stesso URL /exec, aperto nel browser (Safari su iPhone/iPad, Chrome su PC),
- * mostra la web app dell'inventario.
- *
- * Il foglio deve avere in riga 1 le intestazioni. Vengono riconosciute da sole, ad es.:
- *   Cod Art | Descrizione | Qtà contata | Qtà gestionale | (facoltative) Data conteggio | Operatore
- */
+// API Inventario per l'app Android.
+//
+// INSTALLAZIONE
+// 1) Apri il Foglio Google dell'inventario > Estensioni > Apps Script.
+// 2) Cancella il contenuto di Code.gs e incolla questo file.
+// 3) Cambia TOKEN qui sotto con una password a tua scelta (la stessa va messa nell'app).
+// 4) Salva, poi Esegui il deployment > Nuovo deployment > tipo "Applicazione web":
+//      - Esegui come: Me
+//      - Chi ha accesso: Chiunque
+//    Autorizza quando richiesto e copia l'URL che finisce con /exec: va incollato nell'app.
+//
+// Lo stesso URL /exec, aperto nel browser (Safari su iPhone/iPad, Chrome su PC),
+// mostra la web app dell'inventario.
+//
+// Il foglio deve avere in riga 1 le intestazioni. Vengono riconosciute da sole, ad es.:
+//   Cod Art | Descrizione | Qtà contata | Qtà gestionale | (facoltative) Data conteggio | Operatore
 
 const TOKEN = 'cambia-questa-password';
 const SHEET_NAME = '';   // nome della scheda da usare; vuoto = la prima scheda
 const HEADER_ROW = 1;    // riga delle intestazioni
 
-/** Web app per iPhone/iPad/PC: apri l'URL /exec nel browser */
+// Web app per iPhone/iPad/PC: apri l'URL /exec nel browser
 function doGet(e) {
   const k = (e && e.parameter && e.parameter.k) || '';
   const tok = JSON.stringify(String(k)).replace(/</g, '\\u003c');
@@ -35,7 +33,7 @@ function check_(token) {
   if (String(token || '') !== TOKEN) throw new Error('Password (token) non valida');
 }
 
-/** Chiamate dalla web app (google.script.run) */
+// Chiamate dalla web app (google.script.run)
 function webList(token) {
   check_(token);
   return list_();
@@ -81,7 +79,7 @@ function sheet_() {
   return sh;
 }
 
-/** Trova le colonne dalle intestazioni (numeri 1-based, 0 = assente). */
+// Trova le colonne dalle intestazioni (numeri 1-based, 0 = assente).
 function cols_(sh) {
   const lastCol = Math.max(1, sh.getLastColumn());
   const head = sh.getRange(HEADER_ROW, 1, 1, lastCol).getDisplayValues()[0]
